@@ -16,11 +16,6 @@ The review and integration of the patches is still ongoing at this point.
 
 Note: A submodule named `nitro` is still versioned in [KVM-VMI](https://github.com/KVM-VMI/kvm-vmi/tree/kvmi), but it is not used.
 
-This setup will help you configure 3 components:
-- `KVM`
-- `QEMU`
-- `LibVMI`
-
 # Cloning the sources
 
 First let's make sure that we have the repository, on the right branches.
@@ -38,7 +33,24 @@ $ git checkout kvmi
 $ git submodule update
 ~~~
 
-# KVM
+This setup will help you configure 3 components:
+- `KVM`
+- `QEMU`
+- `LibVMI`
+
+# Vagrant - Virtual Machine based setup
+
+[Vagrant](https://www.vagrantup.com/) is tool that helps create reproductible dev environment.
+A Vagrant setup is available for KVM-VMI, and it will configure and install all the components
+as well as a test virtual machine for you !
+
+Go to `kvm-vmi/vagrant` and follow the instructions there.
+
+Otherwise, keep reading
+
+# Host based setup
+
+## KVM
 
 You will have to compile and install an entire kernel.
 It is not possible to compile the KVM modules usng an "out-of-tree" build.
@@ -64,3 +76,15 @@ CONFIG_KSM=n
 CONFIG_REMOTE_MAPPING=y
 CONFIG_KVM_INTROSPECTION=y
 ~~~
+
+Build and install the kernel
+~~~
+$ make -j4 bzImage
+$ make -j4 modules
+$ sudo make modules_install
+$ sudo make install
+~~~
+
+Reboot.
+Run `uname -a`
+You should be on kernel `4.20.0-kvmi+`
