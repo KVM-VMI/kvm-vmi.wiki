@@ -150,4 +150,19 @@ Give it at least `10` seconds (waiting on QEMU to connect to the socket `/tmp/in
 
 ## LibVMI
 
-TODO
+Dependencies
+~~~
+$ sudo apt-get install build-essential gcc libtool cmake pkg-config check libglib2.0-dev libvirt-dev flex bison libjson-c-dev
+~~~
+
+Build and install
+~~~
+$ cd kvm-vmi/libvmi
+$ mkdir build
+$ cd build
+$ cmake -DCMAKE_INSTALL_PREFIX=/usr/local -DENABLE_KVM=ON -DENABLE_XEN=OFF -DENABLE_BAREFLANK=OFF -DVMI_DEBUG='(VMI_DEBUG_KVM | VMI_DEBUG_DRIVER)'..
+$ make -j2
+$ sudo make install
+~~~
+
+Go to [LibVMI](https://github.com/libvmi/libvmi) for the rest of the documentation.
