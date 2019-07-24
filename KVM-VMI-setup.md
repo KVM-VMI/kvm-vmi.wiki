@@ -42,7 +42,7 @@ This setup will help you configure 3 components:
 
 [Vagrant](https://www.vagrantup.com/) is tool that helps create reproductible dev environment.
 A Vagrant setup is available for KVM-VMI, and it will configure and install all the components
-as well as a test virtual machine for you !
+as well as a test virtual machine for you.
 
 Go to `kvm-vmi/vagrant` and follow the instructions there.
 
@@ -88,3 +88,62 @@ $ sudo make install
 Reboot.
 Run `uname -a`
 You should be on kernel `4.20.0-kvmi+`
+
+## QEMU
+
+Dependencies
+~~~
+$ sudo apt-get install libpixman-1-dev pkg-config zlib1g-dev libglib2.0-dev dh-autoreconf libspice-server-dev
+~~~
+
+Configure, build and install QEMU
+~~~
+$ cd kvm-vmi/qemu
+$ ./configure --target-list=x86_64-softmmu --enable-spice --prefix=/usr/local
+$ make -j4
+$ sudo make install
+~~~
+
+Your modified QEMU has been installed at `/usr/local/bin/qemu-system-x86_64`
+
+Remember this path.
+
+## Preparing a domain
+
+Choose a Virtual Machine to be inspected, import it in `libvirt`, and modify the XML configuration as the following.
+
+~~~XML
+<domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
+    <qemu:commandline>
+      <qemu:arg value='-chardev'/>
+      <qemu:arg value='socket,path=/tmp/introspector,id=chardev0,reconnect=10'/>
+      <qemu:arg value='-object'/>
+      <qemu:arg value='secret,id=key0,data=some'/>
+      <qemu:arg value='-object'/>
+      <qemu:arg value='introspection,id=kvmi,chardev=chardev0,key=key0'/>
+      <qemu:arg value='-accel'/>
+      <qemu:arg value='kvm,introspection=kvmi'/>
+  </qemu:commandline>
+  ...
+  <devices>
+      <emulator>/usr/local/bin/qemu-system-x86_64</emulator>
+~~~
+
+Note that you need to **add** `xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'`.
+
+Validate the new configuration, start the domain, and go to
+~~~
+$ cd kvm-vmi/kvm/tools/kvm/kvmi
+~~~
+
+Now build the example code
+~~~
+$ make
+~~~
+
+And run the test
+~~~
+$ ./kvmi-test /tmp/introspector
+~~~
+
+Give it at least `10` seconds (waiting on QEMU to connect to the socket `/tmp/introspector`) and you should see some output ! :tada: 
