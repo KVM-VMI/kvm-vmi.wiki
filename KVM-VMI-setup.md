@@ -147,3 +147,7 @@ $ ./kvmi-test /tmp/introspector
 ~~~
 
 Give it at least `10` seconds (waiting on QEMU to connect to the socket `/tmp/introspector`) and you should see some output ! :tada: 
+
+## LibVMI
+
+TODO
