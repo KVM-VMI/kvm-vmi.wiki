@@ -87,7 +87,7 @@ $ sudo make install
 
 Reboot.
 Run `uname -a`
-You should be on kernel `4.20.0-kvmi+` (`v5`)
+You should be on kernel `4.20.0-rc7` (`v5`)
 
 ## QEMU
 
