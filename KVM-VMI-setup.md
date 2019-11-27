@@ -25,7 +25,7 @@ If you **haven't** cloned `KVM-VMI` yet, use the following command:
 $ git clone https://github.com/KVM-VMI/kvm-vmi.git --recursive --branch kvmi
 ~~~
 
-If you have a already cloned the main repo, let's make everyone is one the `kvmi` branch
+If you have a already cloned the main repo, let's make sure everyone is one the `kvmi` branch
 
 ~~~
 $ cd kvm-vmi
