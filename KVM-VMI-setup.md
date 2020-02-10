@@ -38,7 +38,7 @@ This setup will help you configure 3 components:
 - `QEMU`
 - `LibVMI`
 
-# Vagrant - Virtual Machine based setup
+# Setup Option 1: Vagrant - Virtual Machine based setup
 
 [Vagrant](https://www.vagrantup.com/) is tool that helps create reproductible dev environment.
 A Vagrant setup is available for KVM-VMI, and it will configure and install all the components
@@ -48,7 +48,7 @@ Go to `kvm-vmi/vagrant` and follow the instructions there.
 
 Otherwise, keep reading
 
-# Host based setup
+# Setup Option 2: Host based setup
 
 ## KVM
 
