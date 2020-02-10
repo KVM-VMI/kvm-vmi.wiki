@@ -89,6 +89,7 @@ Reboot.
 Run `uname -a`
 You should be on kernel `5.0.0-rc7` (`kvmi v6`)
 
+
 ## QEMU
 
 Dependencies
@@ -131,17 +132,30 @@ Choose a Virtual Machine to be inspected, import it in `libvirt`, and modify the
 
 Note that you need to **add** `xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'`.
 
-Validate the new configuration, start the domain, and go to
+Validate the new configuration and start the domain.
+
+## libkvmi
+
+`libkvmi` is a wrapper over the low-level KVMi API.
+You should use this library to build your applications
+
+It can be found in `kvm-vmi/kvm/tools/kvm/kvmi`
+~~~
+$ cd kvm-vmi/kvm/tools/kvm/kvmi
+$ make
+$ sudo make install
+~~~
+
+## Test program
+
+A simple test program is available at
 ~~~
 $ cd kvm-vmi/kvm/tools/kvm/kvmi
 ~~~
 
-Now build the example code
-~~~
-$ make
-~~~
+Since you built `libkvmi.so` earlier, you should also have built `kvmi-test`.
 
-And run the test
+Give it a try !
 ~~~
 $ ./kvmi-test /tmp/introspector
 ~~~
