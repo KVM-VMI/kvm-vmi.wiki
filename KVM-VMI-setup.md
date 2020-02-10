@@ -53,7 +53,7 @@ Otherwise, keep reading
 ## KVM
 
 You will have to compile and install an entire kernel.
-It is not possible to compile the KVM modules usng an "out-of-tree" build.
+It is not possible to compile the KVM modules using an "out-of-tree" build.
 
 First we need to install the kernel build dependencies
 ~~~
