@@ -136,12 +136,13 @@ Validate the new configuration and start the domain.
 
 ## libkvmi
 
-`libkvmi` is a wrapper over the low-level KVMi API.
-You should use this library to build your applications
+[`libkvmi`](https://github.com/bitdefender/libkvmi) is a wrapper over the low-level KVMi API (ioctls)
+You should use this library to build your applications.
 
-It can be found in `kvm-vmi/kvm/tools/kvm/kvmi`
 ~~~
-$ cd kvm-vmi/kvm/tools/kvm/kvmi
+$ git clone https://github.com/bitdefender/libkvmi --branch kvmi-v6
+$ ./bootstrap
+$ ./configure
 $ make
 $ sudo make install
 ~~~
