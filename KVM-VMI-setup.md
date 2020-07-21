@@ -48,7 +48,7 @@ Go to `kvm-vmi/vagrant` and follow the instructions there.
 
 Otherwise, keep reading
 
-# Setup Option 2: bare-metal setup
+# Setup Option 2: Bare-metal setup
 
 ## KVM
 
