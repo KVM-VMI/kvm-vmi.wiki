@@ -147,18 +147,12 @@ $ make
 $ sudo make install
 ~~~
 
-## Test program
+## Libkvmi examples
 
-A simple test program is available at
+Run the example provided by libkvmi: `hookguest-libkvmi`
 ~~~
-$ cd kvm-vmi/kvm/tools/kvm/kvmi
-~~~
-
-Since you built `libkvmi.so` earlier, you should also have built `kvmi-test`.
-
-Give it a try !
-~~~
-$ ./kvmi-test /tmp/introspector
+$ cd libkvmi/examples
+$ ./hookguest-libkvmi /tmp/introspector
 ~~~
 
 Give it at least `10` seconds (waiting on QEMU to connect to the socket `/tmp/introspector`) and you should see some output ! :tada: 
